@@ -25,6 +25,8 @@ jobs:
   # Single deploy job since we're just deploying
   deploy:
     environment:
+          - name: Wait for artifact listing
+        run: sleep 10
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
